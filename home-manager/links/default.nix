@@ -18,9 +18,6 @@ in
     "navi/config.yaml" = symlink "links/navi/config.yaml";
     "navi/cheats" = symlink "links/navi/cheats";
 
-    # "rmpc" = symlinkRec "links/rmpc";
-    # "starship.toml" = symlink "links/starship.toml";
-
     "kitty/hugo" = symlink "links/kitty/hugo.conf";
     "gtk-3.0/gtk.css" = symlink "links/gtk3.css";
   };

@@ -6,8 +6,6 @@ My config files, helpful resources, and some advice from my experience with NixO
 
 </div>
 
-#### Hyprland
-
 ![Screenshot: Hyprland with fletchling, eza, and a bar built with AGS][i1]
 
 ![Screenshot: arttime with Tauon music player and hellwal color preview][i2]
@@ -17,10 +15,6 @@ My config files, helpful resources, and some advice from my experience with NixO
 [i1]: assets/2025-08-21_hyprland-1.png
 [i2]: assets/2025-08-21_hyprland-2.png
 [i3]: assets/2025-08-21_hyprland-3.png
-
-#### XFCE
-
-![Screenshot: XFCE with disfetch](./assets/2024-07-09_xfce.png)
 
 - Firefox CSS: [panefox](https://github.com/mimvoid/panefox)
 - Wallpapers (with credits): [wallpaper-stash](https://github.com/mimvoid/wallpaper-stash)
