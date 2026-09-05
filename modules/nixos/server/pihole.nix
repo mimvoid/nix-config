@@ -4,7 +4,8 @@ let
     [ ]
     ++ lib.optionals config.services.karakeep.enable [ "karakeep.auri.dedyn.io" ]
     ++ lib.optionals config.services.nextcloud.enable [ config.services.nextcloud.hostName ]
-    ++ lib.optionals config.services.immich.enable [ "immich.auri.dedyn.io" ];
+    ++ lib.optionals config.services.immich.enable [ "immich.auri.dedyn.io" ]
+    ++ lib.optionals config.services.paperless.enable [ config.services.paperless.domain ];
 in
 {
   services.pihole-ftl = {

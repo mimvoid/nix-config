@@ -20,6 +20,7 @@
       karakeep
       nginx
       nextcloud
+      paperless-ngx
       tailscale
       ;
   };
