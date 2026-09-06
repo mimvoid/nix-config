@@ -5,26 +5,17 @@
     nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-26.05";
     nixpkgs-unstable.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-unstable";
 
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    nvim = {
-      url = "github:mimvoid/neovim-dots";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    nvim.url = "github:mimvoid/neovim-dots";
+    nvim.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-    # My fetcher
-    fletchling = {
-      url = "github:mimvoid/fletchling";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    fletchling.url = "github:mimvoid/fletchling";
+    fletchling.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     ags.url = "github:Aylur/ags";
   };
