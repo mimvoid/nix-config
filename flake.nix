@@ -5,6 +5,9 @@
     nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-26.05";
     nixpkgs-unstable.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-unstable";
 
+    hjem.url = "github:feel-co/hjem";
+    hjem.inputs.nixpkgs.follows = "nixpkgs";
+
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -36,7 +39,7 @@
       modules = import ./modules { inherit (pkgs) lib; };
     in
     {
-      inherit (modules) nixosModules;
+      inherit (modules) nixosModules hjemModules;
       packages = toSystems (pkgs: import ./pkgs { inherit pkgs; });
 
       nixosConfigurations.sirru = nixpkgs.lib.nixosSystem {

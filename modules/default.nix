@@ -27,4 +27,5 @@ in
 {
   nixosModules = importRec ./nixos;
   homeModules = importRec ./home-manager;
+  hjemModules = importRec ./hjem;
 }

@@ -1,10 +1,10 @@
 { pkgs, inputs, ... }:
 
 {
-  home.packages = [
+  packages = [
     inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # Make default editor
-  home.sessionVariables.EDITOR = "nvim";
+  environment.sessionVariables.EDITOR = "nvim";
 }

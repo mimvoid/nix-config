@@ -3,6 +3,7 @@
 {
   imports = builtins.attrValues {
     hardware = ./hardware-configuration.nix;
+    zinnia = ./zinnia.nix;
     inherit (inputs.self.nixosModules)
       boot
       console
@@ -20,7 +21,6 @@
       thunar
       virt
       xdgPortal
-      zinnia
       zsh
       ;
   };

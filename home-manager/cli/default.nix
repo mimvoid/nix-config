@@ -3,15 +3,9 @@
 {
   imports = [
     ./dooit
-    ./ohmyposh
-    ./shells
     ./yazi
-
-    ./git.nix
     ./kitty.nix
     ./misc.nix
-    ./neovim.nix
-    ./pagers.nix
   ];
 
   home.packages = [

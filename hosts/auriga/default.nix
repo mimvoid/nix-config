@@ -8,7 +8,6 @@
       boot
       console
       core
-      homeManager
       nixConfig
       zsh
       ;
