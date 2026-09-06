@@ -29,6 +29,7 @@
   nix.settings.trusted-users = lib.mkAfter [ "zinnia" ];
 
   hjem = {
+    linker = null;
     specialArgs = { inherit inputs; };
     clobberByDefault = true;
     extraModules = builtins.attrValues {

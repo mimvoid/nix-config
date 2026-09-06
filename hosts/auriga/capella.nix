@@ -17,6 +17,7 @@
   sops.age.keyFile = "/home/capella/.config/sops/age/keys.txt";
 
   hjem = {
+    linker = null;
     specialArgs = { inherit inputs; };
     clobberByDefault = true;
     extraModules = builtins.attrValues {
