@@ -7,23 +7,9 @@
   ];
 
   home.packages = builtins.attrValues {
-    inherit (pkgs)
-      libreoffice
-      file-roller
-      nextcloud-client # Have it available as an app
-
-      tauon
-      vesktop
-
-      anki-sync-server
-      ;
-
-    inherit (pkgs.unstable)
-      obsidian
-      zotero
-      anki-bin
-      prismlauncher
-      ;
+    inherit (pkgs) nextcloud-client tauon;
+    inherit (pkgs.unstable) obsidian zotero;
+    prismlauncher = pkgs.prismlauncher.override { jdks = [ pkgs.jdk21 ]; };
   };
 
   services.nextcloud-client = {
@@ -35,7 +21,7 @@
     enable = true;
     tray = {
       enable = true;
-      package = pkgs.unstable.syncthingtray-minimal;
+      package = pkgs.syncthingtray-minimal;
       command = "syncthingtray --wait";
     };
   };
