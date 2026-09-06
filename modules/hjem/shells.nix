@@ -27,10 +27,6 @@ let
       file = "zsh-help.plugin.zsh";
     };
   };
-
-  ohmyposhInit = shell: ''
-    command -v oh-my-posh >/dev/null && eval "$(oh-my-posh init ${shell} --config '${./ohmyposh/config.yaml}')"
-  '';
 in
 {
   files.".profile".text = /* bash */ ''
@@ -86,7 +82,7 @@ in
 
     command -v direnv >/dev/null && eval "$(direnv hook bash)"
     command -v zoxide >/dev/null && eval "$(zoxide init bash)"
-    ${ohmyposhInit "bash"}
+    command -v oh-my-posh >/dev/null && eval "$(oh-my-posh init bash --config '${./ohmyposh/config.yaml}')"
   '';
 
   ## zsh
@@ -194,6 +190,13 @@ in
     fi
 
     command -v direnv >/dev/null && eval "$(direnv hook zsh)"
-    ${ohmyposhInit "zsh"}
+
+    if command -v oh-my-posh >/dev/null; then
+      eval "$(oh-my-posh init zsh --config '${./ohmyposh/config.yaml}')"
+    else
+      # Set basic prompt
+      PS1="%n%F{blue}@%f%m %F{cyan}%~%f" # user@host directory
+      PS1+="%(?.%F{yellow}.%F{blue})❯%f " # change prompt based on last exit code
+    fi
   '';
 }

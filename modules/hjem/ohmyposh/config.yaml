@@ -7,7 +7,7 @@ secondary_prompt:
 transient_prompt:
   template: "❯ "
   foreground_templates:
-    - '{{ eq .Code 0 | ternary "yellow" "red" }}'
+    - '{{ eq .Code 0 | ternary "yellow" "blue" }}'
 blocks:
   - type: "prompt"
     alignment: "left"
@@ -60,7 +60,7 @@ blocks:
       - type: "text"
         template: "❯"
         foreground_templates:
-          - '{{ eq .Code 0 | ternary "yellow" "red" }}'
+          - '{{ eq .Code 0 | ternary "yellow" "blue" }}'
         style: "plain"
         properties:
           cache_duration: "none"
