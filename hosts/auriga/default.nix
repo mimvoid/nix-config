@@ -18,6 +18,7 @@
       ddns
       immich
       karakeep
+      minimize
       nginx
       nextcloud
       paperless-ngx

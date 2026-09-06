@@ -6,6 +6,7 @@ in
   services.karakeep = {
     enable = true;
     package = pkgs.unstable.karakeep; # The stable branch had an insecure pnpm
+    browser.enable = false; # I prefer client-side crawling
     extraEnvironment = {
       PORT = toString port;
       DISABLE_SIGNUPS = "true";
