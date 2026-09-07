@@ -1,38 +1,33 @@
+/**
+  A set of palettes in various formats.
+
+  Usage examples:
+  pkgs.palettes.<name>.hexNoHashtag.<color-name>
+  pkgs.palettes.<name>.rgbDec.<color-name>.r
+*/
 { pkgs }:
 let
-  utils = import ./lib { inherit (pkgs) lib; };
+  paletteLib = import ./lib.nix { inherit (pkgs) lib; };
 
-  # Usage examples:
-  # pkgs.palettes.<name>.hexNoHashtag.<color-name>
-  # pkgs.palettes.<name>.rgbDec.<color-name>.r
-
-  # See ./lib for what the functions do
-
-  parse =
-    palette:
+  transform =
+    hex:
     let
-      inherit (utils.attrsets)
-        noHashtag
-        rgbWrap
-        hexToRgb
-        joinRgb
-        toDec
-        ;
+      inherit (paletteLib) mapValuesRec mapRgbSplitRec;
+      rgbSplit = mapValuesRec paletteLib.hexToRgb hex;
     in
-    rec {
-      hex = palette;
-      hexNoHashtag = noHashtag palette;
-      hexRgbWrap = rgbWrap palette;
-
-      rgbSplit = hexToRgb palette;
-      rgb = joinRgb rgbSplit;
-      rgbDec = toDec rgbSplit;
+    {
+      inherit hex rgbSplit;
+      hexNoHashtag = mapValuesRec paletteLib.noHashtag hex;
+      hexRgbWrap = mapValuesRec paletteLib.rgbWrapHex hex;
+      rgb = mapRgbSplitRec paletteLib.joinRgb rgbSplit;
+      rgba = mapRgbSplitRec paletteLib.joinRgba rgbSplit;
     };
+
+  transformFile = file: transform (import file);
 in
 {
-  lib = utils;
-
-  moonfall-eve = parse (import ./moonfall/eve.nix);
-  macchi-nightlight = parse (import ./catppuccin/macchi-nightlight.nix);
-  catppuccin-macchiato = parse (import ./catppuccin/macchiato.nix);
+  lib = paletteLib;
+  moonfall-eve = transformFile ./moonfall/eve.nix;
+  macchi-nightlight = transformFile ./catppuccin/macchi-nightlight.nix;
+  catppuccin-macchiato = transformFile ./catppuccin/macchiato.nix;
 }
