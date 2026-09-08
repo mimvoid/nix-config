@@ -67,7 +67,7 @@
           ./modules/home-manager/voids.nix
           {
             # Directory for absolute paths, use sparingly
-            voids.flakeDir = "/home/zinnia/NixOS";
+            voids.flakeDir = "/home/zinnia/nix-config";
           }
         ];
       };
