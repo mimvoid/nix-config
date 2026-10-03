@@ -1,9 +1,6 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 
 {
-  # Used to start an X11 session, and is faster than startx
-  services.xserver.displayManager.sx.enable = true;
-
   # Let greetd unlock gnome keyring
   security.pam.services = {
     login.enableGnomeKeyring = true;
@@ -15,9 +12,11 @@
     settings.default_session = {
       command =
         let
-          hyprland = "${pkgs.hyprland}/share/wayland-sessions";
-          # xfce = "${pkgs.xfce.xfce4-session}/share/xsessions";
-          # sx = "${config.services.xserver.displayManager.sx.package}/bin/sx";
+          sessions =
+            [ ]
+            ++ lib.optionals config.programs.hyprland.enable [
+              "${config.programs.hyprland.package}/share/wayland-sessions"
+            ];
 
           theme = builtins.concatStringsSep ";" [
             "border=blue"
@@ -37,8 +36,7 @@
           "--asterisks"
           "--window-padding 2 --container-padding 2"
           "--remember --remember-session"
-          "--sessions ${hyprland}"
-          # "--xsessions ${xfce} --xsession-wrapper '${sx} /usr/bin/env'"
+          "--sessions ${builtins.concatStringsSep ":" sessions}"
           "--theme '${theme}'"
         ];
 
