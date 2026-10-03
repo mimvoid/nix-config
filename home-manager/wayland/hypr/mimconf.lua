@@ -14,7 +14,7 @@ function M.setup(cfg)
     xwayland = { force_zero_scaling = true },
 
     general = {
-      layout = "dwindle",
+      layout = "scrolling",
       gaps_in = 4,
       gaps_out = { top = 4, right = 12, bottom = 12, left = 12 },
       border_size = 1,
@@ -22,6 +22,8 @@ function M.setup(cfg)
       ["col.active_border"] = cfg.col.active_border,
       ["col.inactive_border"] = cfg.col.inactive_border,
     },
+
+    scrolling = { column_width = 0.6 },
 
     decoration = {
       rounding = 4,
@@ -112,6 +114,7 @@ function H.set_window_rules()
     "kitty",
     ".*rnote",
     ".*zathura",
+    "Zotero",
   }
   local focused_opaque = {
     "FFPWA.*",
