@@ -67,11 +67,7 @@ function M.setup(cfg)
 end
 
 function H.on_start()
-  hl.exec_cmd("mega-cmd-server")
-  hl.exec_cmd("fcitx -d")
-  hl.exec_cmd("awww-daemon")
   hl.exec_cmd("ags run")
-  hl.exec_cmd("nm-applet --indicator")
 end
 
 function H.set_animations()

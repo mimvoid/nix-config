@@ -7,8 +7,6 @@
     ./wlsunset.nix
   ];
 
-  home.packages = [
-    pkgs.wl-clipboard-rs
-    pkgs.awww
-  ];
+  home.packages = [ pkgs.wl-clipboard-rs ];
+  services.awww.enable = true;
 }

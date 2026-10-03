@@ -20,6 +20,7 @@
     ./wayland
 
     ./ags.nix
+    ./autostart.nix
     ./ime.nix
     # ./tts.nix
   ];
