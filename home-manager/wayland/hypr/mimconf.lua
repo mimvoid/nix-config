@@ -59,7 +59,6 @@ function M.setup(cfg)
     },
   })
 
-  H.set_env(cfg.cursor)
   H.set_window_rules()
   H.set_layer_rules()
   H.set_animations()
@@ -238,26 +237,6 @@ function H.set_bindings()
   -- Having AGS reload also serves as a good visual indicator.
   -- You can replace it with any bar (e.g. waybar) you like.
   hl.bind("SUPER + R", hl.dsp.exec_cmd("hyprctl reload config-only ; ags quit && ags run"))
-end
-
-function H.set_env(cursor)
-  hl.env("GDK_BACKEND", "wayland,x11,*")
-  hl.env("GDK_scale", "1")
-
-  hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-  hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
-  hl.env("QT_QPA_scale", "2")
-  hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
-
-  -- Enable Ozone Wayland for electron apps
-  hl.env("NIXOS_OZONE_WL", "1")
-  hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
-
-  hl.env("MOZ_ENABLE_WAYLAND", "1")
-  hl.env("ANKI_WAYLAND", "1")
-
-  -- Fcitx adjustments
-  hl.env("QT_IM_MODULES", "wayland;fcitx")
 end
 
 return M
