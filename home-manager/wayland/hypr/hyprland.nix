@@ -15,7 +15,6 @@
     extraConfig =
       let
         inherit (pkgs.palettes.macchi-nightlight.hexRgbWrap) primary alpha;
-        inherit (pkgs.theme) cursor;
       in
       # lua
       ''
@@ -24,10 +23,6 @@
             active_border = "${primary}",
             inactive_border = "${alpha.primary-dim}",
             shadow = "${alpha.shadow}",
-          },
-          cursor = {
-            theme = "${cursor.name}",
-            size = "${toString cursor.size}",
           },
         })
       '';

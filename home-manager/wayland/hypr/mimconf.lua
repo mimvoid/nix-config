@@ -3,7 +3,6 @@ local H = {}
 
 ---@class Config
 ---@field col { active_border: string, inactive_border: string, shadow: string }
----@field cursor { size: string, name: string }
 
 ---@param cfg Config
 function M.setup(cfg)
@@ -259,11 +258,6 @@ function H.set_env(cursor)
 
   -- Fcitx adjustments
   hl.env("QT_IM_MODULES", "wayland;fcitx")
-
-  hl.env("XCURSOR_SIZE", cursor.size)
-  hl.env("XCURSOR_THEME", cursor.theme)
-  hl.env("HYPRCURSOR_SIZE", cursor.size)
-  hl.env("HYPRCURSOR_THEME", cursor.theme)
 end
 
 return M

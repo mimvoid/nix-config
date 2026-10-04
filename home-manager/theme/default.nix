@@ -22,4 +22,12 @@
     platformTheme.name = "gtk3";
     style.name = "breeze";
   };
+
+  home.pointerCursor = {
+    enable = true;
+    inherit (pkgs.theme.cursor) name size package;
+    gtk.enable = true;
+    hyprcursor.enable = true;
+    x11.enable = true;
+  };
 }
