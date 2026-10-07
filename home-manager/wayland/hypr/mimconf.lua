@@ -6,7 +6,6 @@ local H = {}
 
 ---@param cfg Config
 function M.setup(cfg)
-  hl.on("hyprland.start", H.on_start)
   H.set_bindings()
 
   hl.config({
@@ -26,14 +25,14 @@ function M.setup(cfg)
 
     decoration = {
       rounding = 4,
-      active_opacity = 0.85,
-      inactive_opacity = 0.7,
+      active_opacity = 0.9,
+      inactive_opacity = 0.75,
       fullscreen_opacity = 1.0,
 
       shadow = {
         enabled = true,
         offset = { 2, 2 },
-        range = 4,
+        range = 2,
         render_power = 1,
       },
 
@@ -64,10 +63,6 @@ function M.setup(cfg)
   H.set_animations()
 end
 
-function H.on_start()
-  hl.exec_cmd("ags run")
-end
-
 function H.set_animations()
   local beziers = {
     overshoot = { { 0.05, 0.9 }, { 0.1, 1.1 } },
@@ -87,7 +82,6 @@ function H.set_animations()
     fade = { speed = 2 },
     workspaces = { speed = 2, style = "fade" },
   }
-
   for leaf, props in pairs(animations) do
     hl.animation({
       leaf = leaf,
@@ -100,59 +94,24 @@ function H.set_animations()
 end
 
 function H.set_window_rules()
-  hl.window_rule({ match = { class = "*astal" }, float = true })
-  hl.window_rule({ match = { class = "tauon" }, workspace = 9 })
+  hl.window_rule({ match = { class = "tauonmb" }, workspace = 9 })
 
-  local high_opacity = {
-    "Anki",
-    "kitty",
-    ".*rnote",
-    ".*zathura",
-    "Zotero",
-  }
-  local focused_opaque = {
-    "FFPWA.*",
-    "firefox",
-    "FreeTube",
-    "Godot",
-    "org.godotengine.Editor",
-    "zen",
-  }
-  local opaque = {
-    ".*digikam",
-    ".*Inkscape",
-    "krita",
-    "org.kde.krita",
-    "virt-manager",
-  }
+  local focused_opaque = { "firefox$", "FreeTube", "Godot", "org.godotengine.Editor", "zen" }
+  hl.window_rule({
+    match = { class = table.concat(focused_opaque, "|") },
+    opacity = "1.0 override 0.85 override",
+  })
 
-  for i = 1, #high_opacity do
-    hl.window_rule({ match = { class = high_opacity[i] }, opacity = "0.9 override 0.75 override" })
-  end
-  for i = 1, #focused_opaque do
-    hl.window_rule({ match = { class = focused_opaque[i] }, opacity = "1.0 override 0.85 override" })
-  end
-  for i = 1, #opaque do
-    hl.window_rule({ match = { class = opaque[i] }, opaque = true })
-  end
+  local opaque = { "digikam$", "Inkscape$", "krita$", "virt-manager" }
+  hl.window_rule({
+    match = { class = table.concat(opaque, "|") },
+    opaque = true,
+  })
 
   -- For some Krita plugin windows.
   hl.window_rule({
-    match = { class = "org.kde.krita", float = true },
+    match = { class = "krita$", float = true },
     border_size = 0,
-    xray = false,
-    no_initial_focus = true,
-    no_blur = true,
-    no_shadow = true,
-  })
-
-  -- Shimejis
-  hl.window_rule({
-    match = { class = "Shijima-Qt", float = true },
-    border_size = 0,
-    rounding = 0,
-    decorate = false,
-    opaque = true,
     xray = false,
     no_initial_focus = true,
     no_blur = true,
