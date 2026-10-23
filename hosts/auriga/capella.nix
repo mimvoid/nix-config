@@ -11,6 +11,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "minecraft"
     ];
     shell = pkgs.zsh;
   };

@@ -14,6 +14,9 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+    nix-minecraft.inputs.nixpkgs.follows = "nixpkgs-unstable";
+
     nvim.url = "github:mimvoid/neovim-dots";
     nvim.inputs.nixpkgs.follows = "nixpkgs-unstable";
 

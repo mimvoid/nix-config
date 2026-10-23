@@ -16,6 +16,7 @@
       ddns
       immich
       karakeep
+      minecraft
       minimize
       nginx
       nextcloud
