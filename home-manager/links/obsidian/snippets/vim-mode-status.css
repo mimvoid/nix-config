@@ -5,10 +5,10 @@
 
 .status-bar-item.plugin-obsidian-vimrc-support {
   /* Catppuccin colors */
-  --text-color-normal: #c6a0f6;
-  --text-color-insert: #f5bde6;
-  --text-color-visual: #eed49f;
-  --text-color-replace: #8bd5ca;
+  --text-color-normal: var(--color-purple);
+  --text-color-insert: var(--color-green);
+  --text-color-visual: var(--color-yellow);
+  --text-color-replace: var(--color-red);
 
   --background-color-normal: transparent;
   --background-color-insert: transparent;

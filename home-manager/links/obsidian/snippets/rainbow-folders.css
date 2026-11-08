@@ -1,0 +1,45 @@
+/*
+Original Author: sailKite
+Source: https://discord.com/channels/686053708261228577/702656734631821413/1163095446919585843
+Modified By: rushi, mimvoid
+
+Note: added light/dark support
+*/
+
+.nav-folder {
+  --nav-collapse-icon-color: var(--folder-color);
+  --nav-collapse-icon-color-collapsed: var(--folder-color);
+  --nav-indentation-guide-color: rgb(from var(--folder-color) r g b / 0.5);
+
+  &:nth-child(8n + 2) {
+    --folder-color: var(--color-red);
+  }
+
+  &:nth-child(8n + 3) {
+    --folder-color: var(--color-orange);
+  }
+
+  &:nth-child(8n + 4) {
+    --folder-color: var(--color-yellow);
+  }
+
+  &:nth-child(8n + 5) {
+    --folder-color: var(--color-green);
+  }
+
+  &:nth-child(8n + 6) {
+    --folder-color: var(--color-cyan);
+  }
+
+  &:nth-child(8n + 7) {
+    --folder-color: var(--color-blue);
+  }
+
+  &:nth-child(8n + 8) {
+    --folder-color: var(--color-purple);
+  }
+
+  &:nth-child(8n + 9) {
+    --folder-color: var(--color-pink);
+  }
+}
