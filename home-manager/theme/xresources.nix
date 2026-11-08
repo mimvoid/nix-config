@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
   inherit (pkgs.theme) fonts;
-  c = pkgs.palettes.moonfall-eve.hexNoHashtag.base16;
+  c = pkgs.palettes.moonfall-eve.hex.base16;
 in
 {
   xresources.properties = {
