@@ -1,5 +1,3 @@
-{ pkgs, ... }:
-
 {
   imports = [ ./plugins.nix ];
 
@@ -28,21 +26,26 @@
     };
 
     theme = {
-      flavor = {
-        dark = "base16";
-        light = "base16";
+      indicator.padding = { open = "▐"; close = "▌"; };
+      mode = {
+        normal_main = { fg = "black"; bg = "blue"; bold = true; };
+        normal_alt = { fg = "blue"; bg = "darkgray"; };
+
+        select_main = { fg = "black"; bg = "cyan"; bold = true; };
+        select_alt = { fg = "cyan"; bg = "darkgray"; };
+
+        unset_main = { fg = "black"; bg = "lightmagenta"; bold = true; };
+        unset_alt = { fg = "lightmagenta"; bg = "darkgray"; };
       };
       status = {
         sep_left = { open = ""; close = ""; };
         sep_right = { open = ""; close = ""; };
+        perm_sep = { fg = "gray"; };
+        perm_type = { fg = "blue"; };
+        perm_read = { fg = "yellow"; };
+        perm_write = { fg = "red"; };
+        perm_exec = { fg = "green"; };
       };
-    };
-
-    flavors.base16 = pkgs.fetchFromGitHub {
-      owner = "matt-dong-123";
-      repo = "base16.yazi";
-      rev = "ed793528890e2b37595c76b70c212ccfdc81d9ae";
-      hash = "sha256-1WhixzYE1zsXg9o6T/YKWJgzfRZnzsmpiUIfi+j4H9Q=";
     };
   };
 }

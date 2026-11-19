@@ -17,5 +17,4 @@ in
 
   fonts = import ./fonts { inherit pkgs; };
   krita = import ./krita { inherit pkgs; };
-  yaziPlugins = import ./yazi { inherit pkgs; };
 }
