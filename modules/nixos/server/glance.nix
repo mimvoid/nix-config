@@ -51,6 +51,11 @@ in
                   title = "Paperless-ngx";
                   url = "https://" + config.services.paperless.domain;
                   icon = "si:paperlessngx";
+                })
+                ++ lib.optionals config.services.szurubooru.enable (singleton {
+                  title = config.services.szurubooru.server.settings.name;
+                  url = config.services.szurubooru.server.settings.domain;
+                  icon = "mdi:tag-heart";
                 });
             }
             {

@@ -23,6 +23,7 @@
       nextcloud
       paperless-ngx
       pihole
+      szurubooru
       tailscale
       ;
   };
