@@ -16,13 +16,13 @@
       ddns
       glance
       immich
-      karakeep
       minecraft
       minimize
       nginx
       nextcloud
       paperless-ngx
       pihole
+      shiori
       szurubooru
       tailscale
       ;

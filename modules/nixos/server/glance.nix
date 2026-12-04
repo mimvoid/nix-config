@@ -42,15 +42,15 @@ in
                   url = "https://immich.auri.dedyn.io";
                   icon = "si:immich";
                 })
-                ++ lib.optionals config.services.karakeep.enable (singleton {
-                  title = "Karakeep";
-                  url = "https://karakeep.auri.dedyn.io";
-                  icon = "si:karakeep";
-                })
                 ++ lib.optionals config.services.paperless.enable (singleton {
                   title = "Paperless-ngx";
                   url = "https://" + config.services.paperless.domain;
                   icon = "si:paperlessngx";
+                })
+                ++ lib.optionals config.services.shiori.enable (singleton {
+                  title = "Shiori";
+                  url = "https://shiori.auri.dedyn.io";
+                  icon = "mdi:bookmark";
                 })
                 ++ lib.optionals config.services.szurubooru.enable (singleton {
                   title = config.services.szurubooru.server.settings.name;

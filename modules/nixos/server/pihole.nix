@@ -2,11 +2,11 @@
 let
   auriga-domains =
     [ ]
-    ++ lib.optionals config.services.karakeep.enable [ "karakeep.auri.dedyn.io" ]
     ++ lib.optionals config.services.nextcloud.enable [ config.services.nextcloud.hostName ]
     ++ lib.optionals config.services.immich.enable [ "immich.auri.dedyn.io" ]
     ++ lib.optionals config.services.paperless.enable [ config.services.paperless.domain ]
-    ++ lib.optionals config.services.szurubooru.enable [ "booru.auri.dedyn.io" ];
+    ++ lib.optionals config.services.szurubooru.enable [ "booru.auri.dedyn.io" ]
+    ++ lib.optionals config.services.shiori.enable [ "shiori.auri.dedyn.io" ];
 in
 {
   services.pihole-ftl = {
