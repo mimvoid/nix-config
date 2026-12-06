@@ -1,9 +1,10 @@
-{ inputs, ... }:
+{ inputs, modulesPath, ... }:
 
 {
   imports = builtins.attrValues {
     hardware = ./hardware-configuration.nix;
     capella = ./capella.nix;
+    minimal = "${modulesPath}/profiles/minimal.nix";
     inherit (inputs.self.nixosModules)
       boot
       console
@@ -17,7 +18,7 @@
       glance
       immich
       minecraft
-      minimize
+      monbooru
       nginx
       nextcloud
       paperless-ngx
