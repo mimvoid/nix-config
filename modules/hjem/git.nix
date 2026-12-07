@@ -11,31 +11,31 @@
       pager-cmd = "${lib.getExe pkgs.diff-so-fancy} | ${lib.getExe pkgs.less} '--tabs=4' -RFX";
     in
     ''
-    [init]
-      defaultBranch = "main"
+      [init]
+        defaultBranch = "main"
 
-    [user]
-      name = "mimvoid"
-      email = "mimvoid@proton.me"
+      [user]
+        name = "mimvoid"
+        email = "mimvoid@proton.me"
 
-    [pager]
-      diff = "${pager-cmd}"
-      log = "${pager-cmd}"
-      show = "${pager-cmd}"
+      [pager]
+        diff = "${pager-cmd}"
+        log = "${pager-cmd}"
+        show = "${pager-cmd}"
 
-    [interactive]
-      diffFilter = "${lib.getExe pkgs.diff-so-fancy} --patch"
+      [interactive]
+        diffFilter = "${lib.getExe pkgs.diff-so-fancy} --patch"
 
-    [diff-so-fancy]
-      markEmptyLines = false
-      stripLeadingSymbols = false
+      [diff-so-fancy]
+        markEmptyLines = false
+        stripLeadingSymbols = false
 
-    [gpg]
-      format = "opengpg"
+      [gpg]
+        format = "opengpg"
 
-    [gpg "opengpg"]
-      program = "${lib.getExe pkgs.gnupg}"
-  '';
+      [gpg "opengpg"]
+        program = "${lib.getExe pkgs.gnupg}"
+    '';
 
   xdg.config.files."lazygit/config.yml".text = # yaml
     ''
@@ -48,8 +48,8 @@
         showDivergenceFromBaseBranch: onlyArrow
         statusPanelView: allBranchesLog
       git:
-        pagers:
-          - pager: ${lib.getExe pkgs.diff-so-fancy}
+        diffRenderers:
+          - command: ${lib.getExe pkgs.diff-so-fancy}
       notARepository: quit
     '';
 }

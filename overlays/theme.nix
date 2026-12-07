@@ -27,8 +27,8 @@ in
   };
 
   gtk.theme = {
-    name = "rose-pine";
-    package = pkgs.rose-pine-gtk-theme;
+    name = "Pop-dark";
+    package = pkgs.pop-gtk-theme;
   };
 
   icons = {

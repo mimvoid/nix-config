@@ -55,7 +55,10 @@
       };
 
     extraConfig = ''
+      remember_window_size no
       background_opacity 0.9
+      modify_font cell_height -8px
+      modify_font baseline 2
 
       # Windows
       inactive_text_alpha 0.75
@@ -84,7 +87,7 @@
 
       window_margin_width 0
       window_padding_width 0 14
-      scrollback_indicator_opacity 0.5
+      scrollbar_handle_opacity 0.5
       mouse_hide_wait -1
 
       # Keybindings

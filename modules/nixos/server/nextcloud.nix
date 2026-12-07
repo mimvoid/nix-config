@@ -1,21 +1,15 @@
-{ pkgs, config, inputs, ... }:
+{ pkgs, ... }:
 
 {
-  imports = [ inputs.self.nixosModules.sops ];
-
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud34;
+    package = pkgs.nextcloud35;
 
     hostName = "nextcloud.auri.dedyn.io";
     https = true;
     database.createLocally = true;
     configureRedis = true;
-    config = {
-      adminuser = "gye";
-      dbtype = "mysql";
-      adminpassFile = config.sops.secrets."nextcloud/admin_pass".path;
-    };
+    config.dbtype = "mysql";
     phpOptions."opcache.interned_strings_buffer" = "16";
     settings = {
       maintenance_window_start = 1;
@@ -45,5 +39,4 @@
   };
 
   users.users.nextcloud.extraGroups = [ "user" ];
-  sops.secrets."nextcloud/admin_pass" = { };
 }
