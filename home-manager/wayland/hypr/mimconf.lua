@@ -186,7 +186,7 @@ function H.set_bindings()
     region = "SUPER + SHIFT + Print",
   }
   for mode, keys in pairs(hyprshot) do
-    hl.bind(keys, hl.dsp.exec_cmd("hyprshot -m " .. mode .. "--freeze -o ~/Pictures/Screenshots -f $(date +%F_%H-%M-%S).png"))
+    hl.bind(keys, hl.dsp.exec_cmd("hyprshot -m " .. mode .. " --freeze -o ~/Pictures/Screenshots -f $(date +%F_%H-%M-%S).png"))
   end
 
   -- AGS

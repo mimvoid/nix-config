@@ -7,5 +7,8 @@
     ./hyprlock.nix
   ];
 
-  home.packages = [ pkgs.hyprpicker ];
+  home.packages = [
+    pkgs.hyprpicker
+    pkgs.hyprshot
+  ];
 }
