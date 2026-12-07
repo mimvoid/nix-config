@@ -6,7 +6,9 @@ let
     ++ lib.optionals config.services.immich.enable [ "immich.auri.dedyn.io" ]
     ++ lib.optionals config.services.paperless.enable [ config.services.paperless.domain ]
     ++ lib.optionals config.services.szurubooru.enable [ "booru.auri.dedyn.io" ]
-    ++ lib.optionals config.services.shiori.enable [ "shiori.auri.dedyn.io" ];
+    ++ lib.optionals config.services.shiori.enable [ "shiori.auri.dedyn.io" ]
+    ++ lib.optionals config.services.monbooru.enable [ "monbooru.auri.dedyn.io" ]
+    ++ lib.optionals config.services.monloader.enable [ "monloader.auri.dedyn.io" ];
 in
 {
   services.pihole-ftl = {

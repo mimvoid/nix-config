@@ -13,6 +13,10 @@ in
     ];
   };
   mdopen = callPackage ./mdopen { };
+
+  monbooru = callPackage ./monbooru { };
+  monloader = callPackage ./monloader { };
+
   zsh-help = callPackage ./zsh-help { };
 
   fonts = import ./fonts { inherit pkgs; };

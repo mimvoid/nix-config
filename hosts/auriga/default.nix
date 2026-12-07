@@ -24,7 +24,6 @@
       paperless-ngx
       pihole
       shiori
-      szurubooru
       tailscale
       ;
   };
