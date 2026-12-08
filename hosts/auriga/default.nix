@@ -20,7 +20,7 @@
       minecraft
       monbooru
       nginx
-      nextcloud
+      opencloud
       paperless-ngx
       pihole
       shiori
